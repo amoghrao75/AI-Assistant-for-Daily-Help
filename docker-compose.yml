@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: ai-assistant-backend
+    # Keep both env strategies:
+    # - env_file injects variables directly into process env.
+    # - mounted .env file supports OPENROUTER_ENV_FILE_PATH fallback parsing.
+    env_file:
+      - ./.env
+    ports:
+      - "${BACKEND_PORT:-8001}:8000"
+    environment:
+      SQLITE_PATH: /data/assistant.db
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openai/gpt-4o-mini}
+      OPENROUTER_ENV_FILE_PATH: /run/app-env/.env
+    volumes:
+      - sqlite_data:/data
+      - ./.env:/run/app-env/.env:ro
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:

@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Node / NextJS
+node_modules/
+.next/
+dist/
+
+# OS / editor noise
+.DS_Store
